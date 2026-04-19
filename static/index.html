@@ -3,272 +3,158 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="KidOS — AI Operating Environment with Text, Image, and Voice generation" />
-  <title>KidOS — NexusAI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <meta name="description" content="KidOS Aurora — The Immersive AI OS for Curiosity & Learning" />
+  <title>KidOS Aurora</title>
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
 
-  <!-- ─── Startup Screen ───────────────────────────────────────── -->
+  <!-- ─── Startup Screen (Gateway) ─────────────────────────────────── -->
   <div id="startup-screen" class="startup-screen">
     <div class="startup-content">
-      <div class="startup-icon" style="font-size: 64px; margin-bottom: 24px; animation: pulse-glow 3s infinite;">✦</div>
-      <h1 class="startup-title" style="font-size: 48px; margin-bottom: 12px; font-weight: 800;">KidOS</h1>
-      <p class="startup-desc" style="font-size: 18px; color: var(--text-muted); margin-bottom: 32px;">The OS built for curiosity & learning</p>
+      <div class="startup-icon">✦</div>
+      <h1 style="font-size: 64px; font-weight: 800; margin-bottom: 8px; letter-spacing: -2px;">KidOS</h1>
+      <p style="color: var(--text-muted); font-size: 20px; margin-bottom: 40px;">The OS built for curiosity & learning</p>
       <button id="lets-go-btn" class="lets-go-btn">Let's Go!</button>
     </div>
   </div>
 
-  <!-- ─── Main App Wrapper ─────────────────────────────────────── -->
+  <!-- ─── Main App Wrapper ─────────────────────────────────────────── -->
   <div id="app-wrapper" class="app-wrapper hidden">
-    <!-- ─── Main area ────────────────────────────────────────────── -->
+    
     <main id="main" class="main">
 
-      <!-- ══════ HOME VIEW (FACT FEED) ══════ -->
+      <!-- ══════ DISCOVER VIEW (FACT FEED) ══════ -->
       <div id="home-view" class="view-panel active">
-        <div class="fact-feed-header">
-          <h2 class="fact-feed-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
-            Fact Feed
-          </h2>
-          <p class="fact-feed-sub">Mind-blowing facts with visuals & voice</p>
-          <button id="fact-generate-btn" class="btn-generate-facts">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
-            Generate 3 Facts
-          </button>
+        <div style="text-align:center; padding-bottom: 40px;">
+          <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 8px;">✨ Discover</h2>
+          <p style="color: var(--text-muted);">Explore the wonders of the universe</p>
+          <button id="fact-generate-btn" class="btn-generate-facts">Cast New Spells (Generate Facts)</button>
         </div>
+        
         <div id="fact-feed-scroll" class="fact-feed-scroll">
-          <div id="fact-feed-empty" class="fact-feed-empty">
-            <div class="fact-empty-icon">✦</div>
-            <p>Click <strong>"Generate 3 Facts"</strong> to see mind-blowing facts.</p>
+          <div id="fact-feed-empty" class="fact-feed-empty" style="text-align:center; opacity: 0.5; padding-top: 100px;">
+            <div style="font-size: 64px; margin-bottom: 20px;">✦</div>
+            <p>Ready to discover something amazing?</p>
           </div>
         </div>
       </div>
       
       <!-- ══════ LIBRARY VIEW ══════ -->
       <div id="library-view" class="view-panel">
-        <div class="library-header">
-          <h2 class="library-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-            Story Library
-          </h2>
-          <p class="library-sub">Illustrated children's books</p>
-          <button id="library-generate-btn" class="btn-generate-facts">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-            Generate New Book
-          </button>
+        <div style="text-align:center; padding-bottom: 40px;">
+          <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 8px;">📚 Story Library</h2>
+          <p style="color: var(--text-muted);">Magical tales generated just for you</p>
+          <button id="library-generate-btn" class="btn-generate-facts">Write a New Story</button>
         </div>
         <div id="library-shelf" class="library-shelf">
-          <div id="library-empty" class="fact-feed-empty">
-            <div class="fact-empty-icon">📚</div>
-            <p>Click <strong>"Generate New Book"</strong> to create a story.</p>
-          </div>
+          <!-- Books appear here -->
         </div>
       </div>
 
       <!-- ══════ NEXUS AI VIEW ══════ -->
-      <div id="nexus-view" class="view-panel">
-        <div id="chat-container" class="chat-container">
-          <div id="welcome" class="welcome">
-            <div class="welcome-icon">✦</div>
-            <h1>Nexus AI</h1>
-            <p class="welcome-sub">Your intelligent assistant</p>
-            <div class="welcome-cards">
-              <button class="welcome-card" data-prompt="Explain quantum computing in simple terms">
-                <span class="wc-icon">🧠</span>
-                <span>Explain quantum computing</span>
-              </button>
-              <button class="welcome-card" data-prompt="Draw a serene sunset over a mountain lake">
-                <span class="wc-icon">🎨</span>
-                <span>Draw a sunset landscape</span>
-              </button>
-            </div>
+      <div id="nexus-view" class="view-panel nexus-view">
+        <div class="nexus-orb-container">
+          <div class="living-orb">
+            <div style="font-size: 40px;">✦</div>
           </div>
-          <div id="messages" class="messages"></div>
+          <div style="text-align:center;">
+            <h1 style="font-size: 40px; font-weight: 800; margin-bottom: 8px;">Nexus AI</h1>
+            <p style="color: var(--text-muted);">The soul of KidOS — ready to help</p>
+          </div>
+          <div style="display:flex; gap:16px;">
+            <button class="welcome-card" data-prompt="Tell me a story about a brave robot" style="background:var(--bg-panel); border:1px solid var(--border-glass); padding:16px; border-radius:16px; color:#fff; cursor:pointer;">🤖 Brave Robot Story</button>
+            <button class="welcome-card" data-prompt="Why is the sky blue?" style="background:var(--bg-panel); border:1px solid var(--border-glass); padding:16px; border-radius:16px; color:#fff; cursor:pointer;">🌍 Why is the sky blue?</button>
+          </div>
         </div>
+
+        <div id="chat-container" class="chat-container">
+          <div id="messages" class="messages" style="display:flex; flex-direction:column; gap:20px; padding:20px;">
+            <!-- Chat messages -->
+          </div>
+        </div>
+
         <div class="input-wrapper">
           <form id="chat-form" class="input-bar" autocomplete="off">
-            <textarea id="user-input" class="input-field" placeholder="Message Nexus AI…" rows="1"></textarea>
-            <button type="submit" id="send-btn" class="btn-send" title="Send" disabled>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <input id="user-input" class="input-field" placeholder="Ask Nexus anything..." />
+            <button type="submit" id="send-btn" class="btn-send" title="Send">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
             </button>
           </form>
         </div>
       </div>
 
-      <!-- ══════ GAMES VIEW ══════ -->
-      <div id="games-view" class="view-panel">
-        <div class="wtv-header">
-          <h2 class="wtv-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
-            Games Center
-          </h2>
-          <p class="wtv-sub">Basic hand-eye coordination, word games, and number games</p>
+      <!-- ══════ WONDERTV VIEW ══════ -->
+      <div id="wondertv-view" class="view-panel">
+        <div style="text-align:center; padding-bottom: 40px;">
+          <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 8px;">📺 WonderTV</h2>
+          <p style="color: var(--text-muted);">Calming educational journeys</p>
+          <button id="wtv-generate-btn" class="btn-generate-facts">Refresh Channel</button>
         </div>
-        <div class="wtv-feed">
-          <div class="wtv-video-card">
-            <div class="wtv-thumb-container" style="background:#4ade80; display:flex; align-items:center; justify-content:center;">
-              <span style="font-size: 48px;">🎾</span>
-            </div>
-            <div class="wtv-card-info">
-              <div class="wtv-card-title">Coordination Challenge</div>
-              <div class="wtv-card-desc">Follow the moving target to practice hand-eye coordination.</div>
-            </div>
-          </div>
-          <div class="wtv-video-card">
-            <div class="wtv-thumb-container" style="background:#60a5fa; display:flex; align-items:center; justify-content:center;">
-              <span style="font-size: 48px;">📝</span>
-            </div>
-            <div class="wtv-card-info">
-              <div class="wtv-card-title">Word Builder</div>
-              <div class="wtv-card-desc">Construct words from mixed-up letters.</div>
-            </div>
-          </div>
-          <div class="wtv-video-card">
-            <div class="wtv-thumb-container" style="background:#f472b6; display:flex; align-items:center; justify-content:center;">
-              <span style="font-size: 48px;">🔢</span>
-            </div>
-            <div class="wtv-card-info">
-              <div class="wtv-card-title">Number Cruncher</div>
-              <div class="wtv-card-desc">Fun math practice for early learners.</div>
-            </div>
-          </div>
+        <div id="wtv-feed" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:24px; padding:20px;">
+          <!-- Videos appear here -->
         </div>
       </div>
 
-      <!-- ══════ PARENTAL CONTROL VIEW ══════ -->
-      <div id="parental-view" class="view-panel">
-        <div class="wtv-header">
-          <h2 class="wtv-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-            Parental Controls
-          </h2>
-          <p class="wtv-sub">Manage settings and usage limits</p>
-        </div>
-        <div style="padding: 24px; text-align: center; color: var(--text-muted);">
-          <div style="font-size: 48px; margin-bottom: 16px;">🔑</div>
-          <p>Please enter PIN to access parental settings.</p>
-          <div style="margin-top:20px; display:flex; gap:10px; justify-content:center;">
-            <input type="password" style="background:var(--bg-secondary); border:1px solid var(--border); padding:10px; border-radius:8px; width:120px; color:#fff;" placeholder="****"/>
-            <button class="btn-generate-facts">Unlock</button>
-          </div>
-        </div>
-      </div>
+    </main>
 
-    <!-- ══════ WONDERTV VIEW ══════ -->
-    <div id="wondertv-view" class="view-panel">
-      <div class="wtv-header">
-        <h2 class="wtv-title">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-          WonderTV
-        </h2>
-        <p class="wtv-sub">Educational videos</p>
-        <button id="wtv-generate-btn" class="btn-generate-facts">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
-          Generate Feed
-        </button>
-      </div>
-
-      <!-- YouTube-style video grid -->
-      <div id="wtv-feed" class="wtv-feed">
-        <div id="wtv-empty" class="fact-feed-empty">
-          <div class="fact-empty-icon">📺</div>
-          <p>Click <strong>"Generate Feed"</strong> to discover educational videos.</p>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <!-- ─── Bottom Navigation Bar ─────────────────────────────────── -->
-  <nav id="bottom-nav" class="bottom-nav">
-    <button class="nav-tab active" data-tab="home">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-      <span>Fact Feed</span>
-    </button>
-    <button class="nav-tab" data-tab="library">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-      <span>Library</span>
-    </button>
-    <button class="nav-tab" data-tab="wondertv">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-      <span>WonderTV</span>
-    </button>
-    <button class="nav-tab" data-tab="games">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
-      <span>Games</span>
-    </button>
-    <button class="nav-tab" data-tab="parental">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-      <span>Parental</span>
-    </button>
-    <button class="nav-tab" data-tab="nexus">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-      <span>Nexus AI</span>
-    </button>
-  </nav>
+    <!-- ─── Bottom Navigation Dock ─────────────────────────────────── -->
+    <nav id="bottom-nav" class="bottom-nav">
+      <button class="nav-tab active" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Discover</span>
+      </button>
+      <button class="nav-tab" data-tab="library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Library</span>
+      </button>
+      <button class="nav-tab" data-tab="wondertv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>WonderTV</span>
+      </button>
+      <button class="nav-tab" data-tab="nexus">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Nexus</span>
+      </button>
+    </nav>
 
   </div> <!-- End App Wrapper -->
 
-  <!-- ══════ BOOK READER OVERLAY ══════ -->
+  <!-- ══════ OVERLAYS ══════ -->
   <div id="book-reader" class="book-reader-overlay">
     <div class="book-reader-header">
-      <h3 id="book-reader-title" class="book-reader-title">Book Title</h3>
-      <button id="book-reader-close" class="book-reader-close" title="Close book">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
+      <h3 id="book-reader-title" style="font-size: 24px; font-weight: 800;">Book Title</h3>
+      <button id="book-reader-close" style="background:none; border:none; color:#fff; cursor:pointer;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
-    <div class="book-reader-body">
-      <button id="book-prev" class="book-nav-btn book-nav-prev" title="Previous page">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-      </button>
-      <div id="book-spread" class="book-spread">
-        <div id="book-page-img" class="book-page book-page-left"></div>
-        <div id="book-page-text" class="book-page book-page-right"></div>
-      </div>
-      <button id="book-next" class="book-nav-btn book-nav-next" title="Next page">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-      </button>
+    <div class="book-spread" id="book-spread">
+      <div id="book-page-img" class="book-page" style="padding:0;"><img src="" alt="" style="width:100%; height:100%; object-fit:cover;"></div>
+      <div id="book-page-text" class="book-page">Page content goes here...</div>
     </div>
-    <div class="book-reader-footer">
-      <span id="book-page-counter" class="book-page-counter">Page 1 of 5</span>
-      <button id="book-speak-btn" class="fact-speak-btn" title="Read this page aloud">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-        <span>Read Aloud</span>
-      </button>
+    <div style="padding:40px; display:flex; justify-content:center; gap:20px;">
+      <button id="book-prev" class="btn-generate-facts">Previous</button>
+      <button id="book-speak-btn" class="btn-generate-facts">Read Aloud</button>
+      <button id="book-next" class="btn-generate-facts">Next</button>
     </div>
   </div>
 
-  <!-- ══════ WONDERTV VIDEO PLAYER OVERLAY ══════ -->
   <div id="wtv-player" class="wtv-player-overlay">
     <div class="wtv-player-header">
-      <h3 id="wtv-player-title" class="book-reader-title">Video Title</h3>
-      <button id="wtv-player-close" class="book-reader-close" title="Close video">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
+      <h3 id="wtv-player-title" style="font-size: 24px; font-weight: 800;">Video Title</h3>
+      <button id="wtv-player-close" style="background:none; border:none; color:#fff; cursor:pointer;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
-    <div class="wtv-player-body">
-      <div id="wtv-screen" class="wtv-screen">
-        <img id="wtv-scene-img" class="wtv-scene-img" src="" alt="Scene" />
-        <div id="wtv-subtitle" class="wtv-subtitle"></div>
-        <div id="wtv-loading-screen" class="wtv-loading-screen">
-          <div class="spinner"></div>
-          <div>Preparing video...</div>
-          <div class="fact-loading-step">🧠 Script → 🎨 Scenes → 🔊 Narration</div>
+    <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px;">
+      <div id="wtv-screen" style="width:100%; max-width:960px; aspect-ratio:16/9; background:#000; border-radius:24px; overflow:hidden; position:relative; box-shadow:0 40px 100px rgba(0,0,0,0.8);">
+        <img id="wtv-scene-img" src="" alt="" style="width:100%; height:100%; object-fit:cover;">
+        <div id="wtv-subtitle" style="position:absolute; bottom:40px; left:0; right:0; text-align:center; padding:20px 40px; background:rgba(0,0,0,0.6); backdrop-filter:blur(10px); color:#fff; font-size:20px; font-weight:600;"></div>
+        <div id="wtv-loading-screen" class="wtv-loading-screen" style="position:absolute; inset:0; background:rgba(0,0,0,0.8); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px;">
+          <div style="width:40px; height:40px; border:4px solid var(--aurora-cyan); border-top-color:transparent; border-radius:50%; animation:spin 1s linear infinite;"></div>
+          <p>Preparing Journey...</p>
         </div>
       </div>
-    </div>
-    <div class="wtv-player-controls">
-      <div id="wtv-progress-bar" class="wtv-progress-bar">
-        <div id="wtv-progress-fill" class="wtv-progress-fill"></div>
-      </div>
-      <div class="wtv-controls-row">
-        <button id="wtv-play-btn" class="wtv-ctrl-btn" title="Play / Pause">
-          <svg id="wtv-play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-          <svg id="wtv-pause-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" style="display:none;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
-        </button>
+      <div style="width:100%; max-width:960px; margin-top:20px;">
+        <div style="height:6px; background:rgba(255,255,255,0.1); border-radius:3px; overflow:hidden;">
+          <div id="wtv-progress-fill" style="height:100%; width:0%; background:var(--aurora-cyan); transition:width 0.5s;"></div>
+        </div>
       </div>
     </div>
   </div>
